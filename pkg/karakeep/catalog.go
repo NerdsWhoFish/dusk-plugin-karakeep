@@ -27,10 +27,10 @@ const (
 	NestedIn = "nested_in"
 )
 
-// Source names this plugin on every claim it makes. Dusk restamps provenance
-// with its own scope, and setting it here is what makes a batch valid on its
-// own rather than only once the host has touched it.
-const Source = "karakeep"
+// PluginID names this plugin to the host, and names it on every claim it makes.
+// Dusk restamps provenance with its own scope, so setting it is what makes a
+// batch valid on its own rather than only once the host has touched it.
+const PluginID = "karakeep"
 
 // Batch turns the curated subtree into entities and relations. The lists are
 // what make it a graph rather than a dump of every URL somebody ever saved,
@@ -250,7 +250,7 @@ func (c *Client) bookmarkEntity(bookmark Bookmark, lists []List) *duskv1alpha1.E
 		Title:       bookmark.Name(),
 		Description: describeBookmark(bookmark, lists),
 		Attributes:  attributes,
-		Provenance:  &duskv1alpha1.Provenance{Source: Source},
+		Provenance:  &duskv1alpha1.Provenance{Source: PluginID},
 	}
 }
 
@@ -272,14 +272,14 @@ func (c *Client) listEntity(list List, held int) *duskv1alpha1.Entity {
 		Title:       list.Name,
 		Description: describeList(list, held),
 		Attributes:  attributes,
-		Provenance:  &duskv1alpha1.Provenance{Source: Source},
+		Provenance:  &duskv1alpha1.Provenance{Source: PluginID},
 	}
 }
 
 func (c *Client) relation(from, to, kind string) *duskv1alpha1.Relation {
 	return &duskv1alpha1.Relation{
 		From: from, To: to, Type: kind,
-		Provenance: &duskv1alpha1.Provenance{Source: Source},
+		Provenance: &duskv1alpha1.Provenance{Source: PluginID},
 	}
 }
 

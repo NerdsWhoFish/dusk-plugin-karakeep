@@ -15,8 +15,10 @@ import (
 	"github.com/NerdsWhoFish/dusk-plugin-karakeep/pkg/karakeep"
 )
 
-// PluginID names this plugin to the host and scopes its observations.
-const PluginID = "karakeep"
+// PluginID names this plugin to the host and scopes its observations. It is
+// the same string the batch stamps its provenance with, kept in one place so
+// the two cannot drift.
+const PluginID = karakeep.PluginID
 
 // SchemaVersion is the contract this plugin was compiled against.
 const SchemaVersion = "v1alpha1"
