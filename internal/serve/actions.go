@@ -169,7 +169,9 @@ func (s *Server) DryRun(ctx context.Context, request *duskv1alpha1.DryRunRequest
 		target := text(params["url"])
 		saved, err := client.Saved(ctx, target)
 		if err != nil {
-			return preview("save " + target + ", if Karakeep will take it"), nil
+			// Not a preview of saving it. Whoever is approving needs to know the
+			// duplicate check never ran, rather than be told it came back clean.
+			return &duskv1alpha1.DryRunResponse{Supported: true, Summary: err.Error()}, nil
 		}
 		if saved != nil {
 			return preview("do nothing: " + target + " is already saved as " + saved.Name()), nil
